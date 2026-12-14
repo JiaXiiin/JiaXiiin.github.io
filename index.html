@@ -122,16 +122,32 @@ section{padding:40px 0}.sec-head{gap:12px}.gallery img{aspect-ratio:auto;max-hei
  .choices{gap:4px}.notes{font-size:14px;min-height:96px}
  #lab .sec-head{margin-bottom:20px}#lab .sec-head a{font-size:12px}
 }
+
+.photo{transition:transform .45s cubic-bezier(.2,.8,.3,1.2),box-shadow .45s}
+.photo:hover{transform:translateY(-12px) rotate(-1.5deg) scale(1.02);box-shadow:0 34px 64px rgba(153,88,77,.30)}
+.photo img{transition:transform .6s ease}
+.photo:hover img{transform:scale(1.05)}
+.photo .sig{transition:transform .45s,color .45s}
+.photo:hover .sig{transform:translateY(-2px);color:#995048}
+.links a,.sec-head a{transition:transform .25s,color .25s}
+.links a:hover,.sec-head a:hover{transform:translateY(-2px)}
+.gh-icon{transition:transform .35s}
+a:hover .gh-icon{transform:rotate(-8deg) scale(1.15)}
+
+.nav-icon{width:17px;height:17px;vertical-align:-3px;margin-right:6px;transition:transform .35s}
+nav a:hover .nav-icon{transform:translateY(-2px) rotate(-6deg) scale(1.12)}
+h2 .nav-icon{width:.55em;height:.55em;margin-right:.18em;vertical-align:baseline}
+.sec-head:hover h2 .nav-icon{transform:rotate(-8deg) scale(1.15)}
 </style></head>
 <body>
 <header>
 <a class="brand" href="#">Jiaxin ✧</a>
 <nav>
-<a href="#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
-<a href="#lab">AI Lab</a>
-<a href="#dance"><span lang="en">Dance</span><span lang="vi">Khiêu vũ</span></a>
-<a href="#life"><span lang="en">Life</span><span lang="vi">Ảnh</span></a>
-<div class="langs"><button data-code="en" aria-label="English" aria-pressed="true">EN</button><button data-code="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button></div>
+<a href="#about"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
+<a href="#lab"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg>AI Lab</a>
+<a href="#dance"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg><span lang="en">Dance</span><span lang="vi">Khiêu vũ</span></a>
+<a href="#life"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span lang="en">Life</span><span lang="vi">Ảnh</span></a>
+<div class="langs"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><button data-code="en" aria-label="English" aria-pressed="true">EN</button><button data-code="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button></div>
 </nav></header>
 <main>
 <div class="hero"><div class="intro">
@@ -143,19 +159,19 @@ section{padding:40px 0}.sec-head{gap:12px}.gallery img{aspect-ratio:auto;max-hei
 <p class="role" lang="vi">Sinh viên Công nghệ Thông tin · Trường Đại học Hà Nội</p>
 <blockquote lang="en">Grace in every step, curiosity in every line of code.</blockquote>
 <blockquote lang="vi">Duyên dáng trong từng bước nhảy, tò mò trong từng dòng code.</blockquote>
-<div class="links"><a href="https://github.com/JiaXiiin">GitHub ↗</a><a href="https://www.linkedin.com/in/jiaxin-zhang-880032455/">LinkedIn ↗</a></div>
+<div class="links"><a href="https://github.com/JiaXiiin"><svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub ↗</a><a href="https://www.linkedin.com/in/jiaxin-zhang-880032455/"><svg class="gh-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn ↗</a></div>
 </div>
 <figure class="photo"><img src="avatar.webp" alt="Jiaxin Zhang" style="height:auto" fetchpriority="high"><figcaption class="sig">Jiaxin ♡ Hà Nội</figcaption></figure>
 </div></div>
 <div id="about"><section class="block" lang="en">
-  <div class="sec-head"><h2>About Me</h2><span>01</span></div>
-  <p class="body">I’m Jiaxin, an IT student in Hanoi. I like trying out AI tools with friends and seeing which ones make studying easier. After class, you’ll often find me on the dance floor.</p>
+  <div class="sec-head"><h2><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>About Me</h2><span>01</span></div>
+  <p class="body">I’m Jiaxin, an IT student in Hanoi with a deep curiosity for AI — especially how agents can plan, use tools, and make learning easier. I love experimenting with new AI tools and sharing what I discover. Beyond the screen, I’m drawn to the rhythm of music and dance, from the gentle sway of a waltz to the sharp accents of tango.</p>
 </section><section class="block" lang="vi">
-  <div class="sec-head"><h2>Giới thiệu</h2><span>01</span></div>
-  <p class="body">Mình là Giai Hân, sinh viên Công nghệ Thông tin ở Hà Nội. Mình thích cùng bạn bè thử các công cụ AI để xem công cụ nào giúp việc học dễ dàng hơn. Sau giờ học, mình thường đi khiêu vũ.</p>
+  <div class="sec-head"><h2><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>Giới thiệu</h2><span>01</span></div>
+  <p class="body">Mình là Giai Hân, sinh viên Công nghệ Thông tin ở Hà Nội, với niềm tò mò sâu sắc dành cho AI — đặc biệt là cách các agent lập kế hoạch, sử dụng công cụ và giúp việc học dễ dàng hơn. Mình thích thử nghiệm các công cụ AI mới và chia sẻ những điều mình khám phá được. Ngoài màn hình máy tính, mình bị cuốn hút bởi nhịp điệu của âm nhạc và khiêu vũ, từ sự đung đưa nhẹ nhàng của van-xơ đến những điểm nhấn sắc nét của tango.</p>
 </section></div>
 <div id="lab"><section>
-  <div class="sec-head"><h2>AI Lab</h2><span>02</span><a href="https://github.com/JiaXiiin">GitHub ↗</a></div>
+  <div class="sec-head"><h2><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg>AI Lab</h2><span>02</span><a href="https://github.com/JiaXiiin"><svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub ↗</a></div>
   <div class="studies">
     <div class="study">
       <div><h3>LLM</h3><p lang="en">Large Language Models</p><p lang="vi">Mô hình ngôn ngữ lớn</p></div>
@@ -198,7 +214,7 @@ section{padding:40px 0}.sec-head{gap:12px}.gallery img{aspect-ratio:auto;max-hei
   </div>
 </section></div>
 <div id="dance"><section class="block" lang="en">
-  <div class="sec-head"><h2>Beyond Coding</h2><span>03</span></div>
+  <div class="sec-head"><h2><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>Beyond Coding</h2><span>03</span></div>
 
   
   <div class="gallery">
@@ -207,7 +223,7 @@ section{padding:40px 0}.sec-head{gap:12px}.gallery img{aspect-ratio:auto;max-hei
     <figure class="unit" data-dance="tango"><img src="dance-tango.webp" alt="Tango" loading="lazy"><figcaption><b>Tango</b><i>Confidence, precision, and a little fire.</i></figcaption></figure>
   </div>
 </section><section class="block" lang="vi">
-  <div class="sec-head"><h2>Ngoài lập trình</h2><span>03</span></div>
+  <div class="sec-head"><h2><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>Ngoài lập trình</h2><span>03</span></div>
 
   
   <div class="gallery">
@@ -217,7 +233,7 @@ section{padding:40px 0}.sec-head{gap:12px}.gallery img{aspect-ratio:auto;max-hei
   </div>
 </section></div>
 <div id="life"><section class="block" lang="en">
-  <div class="sec-head"><h2>Little Moments</h2><span>04</span></div>
+  <div class="sec-head"><h2><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Little Moments</h2><span>04</span></div>
 
   <div class="moments">
     <figure class="unit"><img src="campus-friends.webp" alt="With friends" loading="lazy"><figcaption>Good company makes every class better.</figcaption></figure>
@@ -228,7 +244,7 @@ section{padding:40px 0}.sec-head{gap:12px}.gallery img{aspect-ratio:auto;max-hei
     <figure class="unit"><img src="campus-selfie.webp" alt="Campus day" loading="lazy"><figcaption>Just another lovely day.</figcaption></figure>
   </div>
 </section><section class="block" lang="vi">
-  <div class="sec-head"><h2>Khoảnh khắc nhỏ</h2><span>04</span></div>
+  <div class="sec-head"><h2><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Khoảnh khắc nhỏ</h2><span>04</span></div>
 
   <div class="moments">
     <figure class="unit"><img src="campus-friends.webp" alt="Cùng bạn bè" loading="lazy"><figcaption>Bạn tốt làm mọi tiết học vui hơn.</figcaption></figure>
@@ -244,7 +260,7 @@ section{padding:40px 0}.sec-head{gap:12px}.gallery img{aspect-ratio:auto;max-hei
 <h2 lang="en">Let’s connect</h2><h2 lang="vi">Kết nối với mình</h2>
 <p lang="en">I’d love to hear what you’re learning or what you’re dancing to.</p>
 <p lang="vi">Dạo này bạn đang học gì hay đang nhảy theo điệu nhạc nào? Kể mình nghe nhé!</p>
-<div class="links"><a href="https://github.com/JiaXiiin">GitHub ↗</a><a href="https://www.linkedin.com/in/jiaxin-zhang-880032455/">LinkedIn ↗</a></div>
+<div class="links"><a href="https://github.com/JiaXiiin"><svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub ↗</a><a href="https://www.linkedin.com/in/jiaxin-zhang-880032455/"><svg class="gh-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn ↗</a></div>
 <small>© 2026 Jiaxin Zhang · Hà Nội <time></time></small>
 </footer>
 <dialog aria-label="Gallery"><button id="close">×</button><img alt=""><div class="controls"><button id="prev">←</button><span aria-live="polite"></span><button id="next">→</button></div></dialog>
